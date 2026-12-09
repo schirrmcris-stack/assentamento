@@ -892,7 +892,8 @@ function drawBuilding(b){
  }else{
   if(r&&r.st=='ok')GX.drawImage(r.cv,r.ox,r.oy,r.w,r.h);
   drawSprFrame(b);
-  if(b.t=='trn'&&b.st=='done'){const fa=window.CAM_ASSETS.trnFlag,fim=IMG[fa.src];if(fim&&fim.complete&&fim.naturalWidth){GX.save();GX.translate(-88.7,-164);GX.rotate(Math.sin(performance.now()/300)*0.10);GX.drawImage(fim,0,0,fa.w,fa.h,0,-10.3,fa.w*fa.s,fa.h*fa.s);GX.restore();}}
+  if(b.t=='trn'&&b.st=='done'){const fa=window.CAM_ASSETS.trnFlag,fim=IMG[fa.src];if(fim&&fim.complete&&fim.naturalWidth){GX.save();GX.translate(-88.7,-164);GX.rotate(Math.sin(performance.now()/300)*0.15);GX.drawImage(fim,0,0,fa.w,fa.h,0,-10.3,fa.w*fa.s,fa.h*fa.s);GX.restore();}}
+  if(b.t=='lodge'&&b.st=='done'){const tt=performance.now();for(let i=0;i<3;i++){const ph=((tt/2400)+i/3)%1,px=21+Math.sin(ph*6.28)*4,py=-139-ph*55,pr=5+ph*10;GX.save();GX.globalAlpha=0.28*(1-ph);GX.fillStyle='#cfc8bd';GX.beginPath();GX.ellipse(px,py,pr,pr*0.7,0,0,7);GX.fill();GX.restore();}}
   if(b.t=='hq'){const I=[1,.35,1,.35][b.af||0];if(I>0){GX.save();GX.globalCompositeOperation='lighter';const g=GX.createRadialGradient(44,-275,0,44,-275,26);g.addColorStop(0,'rgba(255,64,36,'+(.85*I)+')');g.addColorStop(.4,'rgba(255,48,28,'+(.4*I)+')');g.addColorStop(1,'rgba(255,40,20,0)');GX.fillStyle=g;GX.beginPath();GX.arc(44,-275,26,0,7);GX.fill();GX.restore();}}/* brilho do farol por cima do sprite (vermelho, sem branco), sincronizado com b.af: apagado no quadro 0, forte no 2 */
  }
  GX.restore();
