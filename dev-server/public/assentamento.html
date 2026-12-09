@@ -8,7 +8,7 @@
 html,body{height:100%;margin:0;background:#12100e;overflow:hidden;cursor:none}
 svg{display:block}
 #scene{position:fixed;inset:0;width:100%;height:100%;filter:saturate(.72) contrast(1.06)}
-#arm{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#arm{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 .v{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.7))}
 .gr{position:fixed;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply}
 .nm{font:700 15px 'Special Elite','Courier New',monospace;letter-spacing:3px;fill:#1c150e;stroke:#cfc29a;stroke-width:4px;paint-order:stroke}
@@ -669,10 +669,10 @@ hb.addEventListener('click',()=>{if(!lv.classList.contains('on'))return;go(()=>{
 })();
 const arm=document.getElementById('armg'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mx=innerWidth*.55,my=innerHeight*.55,cx=mx,cy=my;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;arm.classList.add('dn')});
 addEventListener('pointerup',()=>arm.classList.remove('dn'));
-function tick(t){if(document.body.classList.contains('rts')){requestAnimationFrame(tick);return}cx+=(mx-cx)*.35;cy+=(my-cy)*.35;
+function tick(t){if(document.body.classList.contains('rts')){requestAnimationFrame(tick);return}cx=mx;cy=my;
  const s=Math.max(.9,Math.min(1.5,innerHeight/620)),ax=innerWidth*.9,ay=innerHeight+500;
  const th=Math.atan2(-(ax-cx),ay-cy)*180/Math.PI,b=still?0:Math.sin(t/700)*1.5;
  arm.setAttribute('transform',`translate(${cx} ${cy+b}) rotate(${th}) scale(${s})`);requestAnimationFrame(tick)}
