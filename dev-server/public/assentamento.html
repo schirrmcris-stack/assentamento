@@ -562,7 +562,7 @@ const cancel=()=>{if(!mode)return false;mode=null;gvis=false;gh.setAttribute('vi
 window.cancelPlace=cancel;
 window.leaveMg=()=>{cancel();tag.style.bottom='';mg.classList.remove('on')};
 const toS=e=>{const p=mg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(mg.getScreenCTM().inverse())};
-const cam={x:800,y:450,k:1},pan={on:0,moved:0,sx:0,sy:0,cx:0,cy:0};
+const OP={pano:1,hud:0.82,zoom:1};const cam={x:800,y:450,k:1},pan={on:0,moved:0,sx:0,sy:0,cx:0,cy:0};
 const setZoom=z=>{OP.zoom=Math.max(.6,Math.min(2,z));camSet()};
 const camSet=()=>{const k=Math.max(innerWidth/1600,innerHeight/900)*OP.zoom,vw=innerWidth/2/k,vh=innerHeight/2/k;cam.k=k;cam.x=Math.max(-800+vw,Math.min(2400-vw,cam.x));cam.y=Math.max(-450+vh,Math.min(1350-vh,cam.y));mg.style.width=3200*k+'px';mg.style.height=1800*k+'px';mg.style.transform=`translate(${innerWidth/2-(cam.x+800)*k}px,${innerHeight/2-(cam.y+450)*k}px)`;const bc=document.getElementById('mgbg');bc.style.width=mg.style.width;bc.style.height=mg.style.height;bc.style.transform=mg.style.transform};
 camSet();addEventListener('resize',camSet);
@@ -796,7 +796,7 @@ function sticker(c,k,x,y,z,s){
  else{c.fillStyle='#8f2a1f';c.beginPath();c.moveTo(0,q(-.42));c.bezierCurveTo(q(.2),q(-.2),q(.34),0,q(.26),q(.2));c.bezierCurveTo(q(.2),q(.38),q(-.2),q(.38),q(-.26),q(.2));c.bezierCurveTo(q(-.3),q(.05),q(-.12),q(-.05),q(-.1),q(-.2));c.bezierCurveTo(q(-.02),q(-.12),0,q(-.3),0,q(-.42));c.fill();c.stroke();c.fillStyle='#c9a227';c.beginPath();c.moveTo(0,q(-.04));c.bezierCurveTo(q(.12),q(.08),q(.14),q(.2),0,q(.28));c.bezierCurveTo(q(-.14),q(.2),q(-.1),q(.08),0,q(-.04));c.fill()}
  c.fillStyle='rgba(235,225,190,.85)';c.beginPath();c.moveTo(q(.5),q(.3));c.lineTo(q(.3),q(.5));c.lineTo(q(.22),q(.26));c.closePath();c.fill();c.restore()}
 
-const OP={pano:1,hud:0.82,zoom:1};
+/* OP definido antes, no script do mapa */
 /* riscos de contagem: cada traço tem ângulo, tamanho, falhas e força próprios */
 function gash(c,x0,y0,x1,y1,r){let t=0;while(t<1){const t1=Math.min(1,t+.2+r()*.5),a=.1+r()*.26,w=(1+r()*1.3)*S,j=()=>(r()-.5)*1.7*S,ax=x0+(x1-x0)*t+j(),ay=y0+(y1-y0)*t+j(),bx=x0+(x1-x0)*t1+j(),by=y0+(y1-y0)*t1+j();
  c.lineWidth=w;c.strokeStyle='rgba(8,5,2,'+a*1.4+')';c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();c.lineWidth=w*.55;c.strokeStyle='rgba(220,200,155,'+a*.5+')';c.beginPath();c.moveTo(ax+S,ay+S);c.lineTo(bx+S,by+S);c.stroke();t=t1+(r()<.4?.05+r()*.12:0)}}
