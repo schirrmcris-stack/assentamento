@@ -1,0 +1,14 @@
+# Roadmap
+- [x] Colocar o jogo enviado (Assentamento) rodando no projeto
+- [x] Sistema de coleta de sucata nos objetos de sucata/metal do mapa
+- [x] Usar o sprite de martelo enviado como animação de coleta das unidades do alojamento
+- [x] Corrigir falhas de recorte do sprite de coleta marcadas pelo usuário (avental/rosto)
+- [x] Horta: construção (15 madeira · 4 sucata, 12s), camaradas cultivam e rendem comida e água
+- [x] Coleta de madeira: camaradas cortam árvores com o sprite de machado enviado
+- [x] Objetos do cenário não flutuam mais por cima das árvores
+- [ ] Usuário confirmar ou ajustar a madeira por árvore (8 a 11 conforme o tamanho, sugerido pela IA)
+- [ ] Comida e água consumidas com o tempo (fora do escopo por enquanto)
+- [x] Trocar a animação de cultivo pelo sprite de enxada enviado
+- [x] Bomba d'água e Gerador como construções, com rede de água e energia estilo SimCity
+- [ ] Usuário confirmar ou ajustar os números da rede de água e energia (sugeridos pela IA)
+- [x] Horta vazia: deixar evidente como atribuir um trabalhador (botão direito)
