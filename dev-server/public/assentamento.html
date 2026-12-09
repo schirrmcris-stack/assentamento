@@ -889,6 +889,7 @@ function drawBuilding(b){
   GX.fillStyle='#c9a227';GX.fillRect(-38,t.py+2,76*p,5);
  }else{
   if(r&&r.st=='ok')GX.drawImage(r.cv,r.ox,r.oy,r.w,r.h);
+  if(b.t=='hq'){const I=[0,.35,1,.35][b.af||0];if(I>0){GX.save();GX.globalCompositeOperation='lighter';const g=GX.createRadialGradient(-.3,-236,0,-.3,-236,22);g.addColorStop(0,'rgba(255,64,36,'+(.85*I)+')');g.addColorStop(.4,'rgba(255,48,28,'+(.4*I)+')');g.addColorStop(1,'rgba(255,40,20,0)');GX.fillStyle=g;GX.beginPath();GX.arc(-.3,-236,22,0,7);GX.fill();GX.restore();}}/* brilho do farol desenhado no jogo (vermelho, sem branco), sincronizado com b.af: apagado no quadro 0, forte no 2 */
   drawSprFrame(b);
  }
  GX.restore();
