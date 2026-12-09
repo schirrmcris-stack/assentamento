@@ -667,6 +667,8 @@ hb.addEventListener('pointerenter',()=>{hb.classList.add('hv');tag.style.bottom=
 hb.addEventListener('pointerleave',()=>{hb.classList.remove('hv');tag.classList.remove('on')});
 hb.addEventListener('click',()=>{if(!lv.classList.contains('on'))return;go(()=>{mg.classList.add('on');tag.classList.remove('on')})});
 })();
+</script>
+<script>
 const arm=document.getElementById('armg'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mx=innerWidth*.55,my=innerHeight*.55,cx=mx,cy=my;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
