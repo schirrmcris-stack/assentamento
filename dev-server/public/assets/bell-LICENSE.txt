@@ -1,0 +1,15 @@
+# bell.mp3 — proveniência da licença
+
+- Arquivo: assets/bell.mp3 (MP3, 4,44 s, 33.991 bytes, mono, 11.025 Hz)
+- Som: "Old Church Bell.wav" — um badalo único de sino de igreja antigo,
+  com reverberação. Autor: dsp9000 (Freesound).
+- Fonte: https://freesound.org/people/dsp9000/sounds/76405/
+- Licença: Creative Commons Zero v1.0 Universal (CC0) — domínio público
+  dedicado. Permite copiar, modificar, distribuir e executar, inclusive
+  para fins comerciais, sem necessidade de permissão ou atribuição.
+  Texto da licença: https://creativecommons.org/publicdomain/zero/1.0/
+- Nota: o download direto do WAV original no Freesound exige login; o
+  arquivo instalado é o preview MP3 público do próprio Freesound
+  (https://cdn.freesound.org/previews/76/76405_1020096-lq.mp3), da mesma
+  obra CC0. O WAV original já é 11.025 Hz mono, então o preview não
+  perde fidelidade relevante. Atribuição opcional (CC0 não exige).
