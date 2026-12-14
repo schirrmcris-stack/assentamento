@@ -78,7 +78,76 @@ body.rts .end-screen button{cursor:pointer!important}
 @media(max-height:820px){.end-content{padding-top:4.2vh;padding-bottom:4vh}.end-title{font-size:clamp(40px,min(6.3vw,10.2vh),84px)}.end-screen--win .end-title{font-size:clamp(54px,min(7.8vw,12.4vh),112px)}.end-stats{margin-top:2.4vh}.end-stat{padding-top:10px;padding-bottom:8px}.end-btn{padding-top:12px;padding-bottom:10px}}
 @media(max-width:760px){.end-content{width:100vw;padding-left:14px;padding-right:14px}.end-title{white-space:normal;font-size:clamp(38px,12vw,64px)}.end-screen--win .end-title{font-size:clamp(52px,16vw,84px)}.end-stats--defeat,.end-stats--win{grid-template-columns:repeat(2,1fr)}.end-stat--wide{grid-column:1/-1}.end-actions{width:100%}.end-btn{width:min(430px,92vw)}}
 @media(prefers-reduced-motion:reduce){.end-art,.end-content{animation:none;transition:none}.end-btn{transition:none}}
+/* Delta51: menu interativo splash v12 aprovada */
+#fd{z-index:80}
+#mainmenu{position:fixed;inset:0;z-index:60;overflow:hidden;background:#17100a;font-family:'Special Elite','Courier New',monospace;color:#f2e4bd;transition:opacity .45s ease,visibility .45s}
+#mainmenu.hide{opacity:0;visibility:hidden;pointer-events:none}
+#mm-bg{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:center;transform:scale(1.045);will-change:transform;user-select:none;pointer-events:none}
+#mm-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,6,3,.05) 42%,rgba(10,6,3,.38) 66%,rgba(10,6,3,.82) 100%),linear-gradient(0deg,rgba(10,6,3,.55),transparent 34%),linear-gradient(180deg,rgba(10,6,3,.34),transparent 30%)}
+#mm-panel{position:absolute;top:0;right:0;height:100%;width:min(460px,40vw);box-sizing:border-box;padding:clamp(22px,5vh,54px) clamp(24px,3.4vw,52px) clamp(20px,4vh,42px);display:flex;flex-direction:column;justify-content:center}
+#mm-kicker{margin:0 0 6px;font-size:clamp(12px,1.15vw,16px);letter-spacing:.34em;color:#e6c65a;text-shadow:0 2px 8px #000}
+#mm-title{margin:0;font-size:clamp(42px,5.2vw,82px);line-height:.95;font-weight:400;letter-spacing:.01em;color:#fff0c2;text-shadow:0 3px 0 #2b0d06,0 10px 30px rgba(0,0,0,.85)}
+#mm-sub{margin:12px 0 clamp(18px,3.4vh,34px);font-size:clamp(15px,1.35vw,20px);line-height:1.35;color:#e8dfc2;text-shadow:0 2px 8px #000}
+.mm-btn{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:14px 18px 12px;border:1px solid rgba(230,198,90,.45);border-left:5px solid rgba(230,198,90,.75);border-radius:3px;background:linear-gradient(90deg,rgba(24,16,9,.82),rgba(24,16,9,.58));color:#fff0c2;font-family:inherit;font-size:clamp(18px,1.55vw,23px);line-height:1.1;text-align:left;text-shadow:0 2px 6px #000;box-shadow:0 10px 24px rgba(0,0,0,.38);transition:transform .14s ease,background .14s ease,border-color .14s ease;cursor:pointer}
+.mm-btn small{font-size:.62em;letter-spacing:.12em;color:#e6c65a;text-transform:uppercase;white-space:nowrap}
+.mm-btn:hover:not(:disabled),.mm-btn:focus-visible{transform:translateX(-8px);background:linear-gradient(90deg,rgba(90,48,16,.92),rgba(43,25,10,.72));border-color:#e6c65a;outline:none}
+.mm-btn:active:not(:disabled){transform:translateX(-3px)}
+.mm-btn:disabled{opacity:.48;cursor:not-allowed}
+.mm-btn.primary{background:linear-gradient(90deg,rgba(122,34,20,.92),rgba(63,20,10,.68));border-left-color:#ff8a5c}
+#mm-note{min-height:22px;margin:8px 2px 0;font-size:15px;color:#ffd35c;text-shadow:0 2px 7px #000}
+.mm-view{display:none;max-height:100%;overflow:auto;scrollbar-width:thin}
+.mm-view.on{display:block;animation:mm-in .28s ease-out both}
+@keyframes mm-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.mm-card{box-sizing:border-box;padding:20px 22px;background:rgba(16,10,6,.78);border:1px solid rgba(230,198,90,.42);border-radius:4px;box-shadow:0 16px 38px rgba(0,0,0,.5);backdrop-filter:blur(3px)}
+.mm-card h2{margin:0 0 14px;font-size:clamp(28px,2.6vw,40px);font-weight:400;color:#fff0c2}
+.mm-card p,.mm-card li{font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:#f2e4bd}
+.mm-card ul{margin:0;padding-left:22px}.mm-card li{margin:0 0 9px}.mm-card b{color:#ffd35c;font-weight:400}
+.mm-card .mm-btn{margin-top:16px}
+#mm-foot{position:absolute;left:clamp(18px,3vw,44px);bottom:clamp(14px,3vh,30px);font-size:13px;letter-spacing:.14em;color:rgba(255,240,194,.78);text-shadow:0 2px 7px #000;pointer-events:none}
+@media(max-width:760px){#mm-veil{background:linear-gradient(0deg,rgba(10,6,3,.92) 8%,rgba(10,6,3,.42) 52%,rgba(10,6,3,.18))}#mm-panel{top:auto;bottom:0;width:100%;height:auto;max-height:78%;padding:20px 20px 18px;justify-content:flex-end}#mm-title{font-size:44px}#mm-sub{margin-bottom:16px}.mm-btn{padding:12px 15px 10px;font-size:19px}#mm-foot{display:none}}
+@media(prefers-reduced-motion:reduce){#mainmenu,.mm-btn,.mm-view.on{transition:none;animation:none}#mm-bg{transform:scale(1.02)}}
+
 </style><link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Special+Elite&display=swap" rel="stylesheet"></head><body>
+<!-- Delta51: menu interativo sobre a splash v12 aprovada -->
+<div id="mainmenu" role="dialog" aria-label="Menu principal do Assentamento">
+ <img id="mm-bg" src="assets/menu-splash-v12.webp" alt="" draggable="false">
+ <div id="mm-veil"></div>
+ <div id="mm-panel">
+  <section class="mm-view on" id="mm-home" aria-label="Opções do menu">
+   <p id="mm-kicker">VALE CINZENTO</p><h1 id="mm-title">ASSENTAMENTO</h1>
+   <p id="mm-sub">Eles vêm pelo outro lado do rio.<br>Levante a cidade. Segure a margem.</p>
+   <button class="mm-btn" id="mm-continue" disabled aria-disabled="true"><span>Continuar</span><small>em breve</small></button>
+   <button class="mm-btn primary" id="mm-new"><span>Nova Partida</span><small>sobrevivência</small></button>
+   <button class="mm-btn" id="mm-back-game" hidden><span>Voltar ao jogo</span><small>partida atual</small></button>
+   <button class="mm-btn" data-mm-view="mm-how"><span>Como Jogar</span><small>›</small></button>
+   <button class="mm-btn" data-mm-view="mm-options"><span>Opções</span><small>›</small></button>
+   <button class="mm-btn" data-mm-view="mm-credits"><span>Créditos</span><small>›</small></button>
+   <p id="mm-note" role="status" aria-live="polite"></p>
+  </section>
+  <section class="mm-view" id="mm-how" aria-label="Como jogar"><div class="mm-card"><h2>Como Jogar</h2><ul>
+   <li><b>Objetivo:</b> sobreviva às 10 invasões. A primeira chega em 5 minutos.</li>
+   <li><b>Camaradas:</b> clique para selecionar e use o botão direito para coletar, construir e consertar.</li>
+   <li><b>Câmera:</b> WASD ou setas movem; a roda do mouse aproxima e afasta.</li>
+   <li><b>Exército:</b> E seleciona os combatentes; A manda atacar avançando.</li>
+   <li><b>Defesa:</b> B toca o sino de abrigo e G recolhe os camaradas.</li>
+   <li><b>Ruínas com ?</b> podem ser exploradas por um camarada em busca de recursos.</li></ul>
+   <button class="mm-btn" data-mm-view="mm-home"><span>‹ Voltar</span></button></div></section>
+  <section class="mm-view" id="mm-options" aria-label="Opções"><div class="mm-card"><h2>Opções</h2>
+   <button class="mm-btn" id="mm-music" aria-pressed="true"><span>Música</span><small>ligada</small></button>
+   <button class="mm-btn" id="mm-sound" aria-pressed="true"><span>Sons</span><small>ligados</small></button>
+   <button class="mm-btn" id="mm-parallax" aria-pressed="true"><span>Parallax do menu</span><small>ligado</small></button>
+   <p>Durante a partida: <b>M</b> música, <b>N</b> sons, <b>F</b> velocidade.</p>
+   <button class="mm-btn" data-mm-view="mm-home"><span>‹ Voltar</span></button></div></section>
+  <section class="mm-view" id="mm-credits" aria-label="Créditos"><div class="mm-card"><h2>Créditos</h2>
+   <p>Um jogo de <b>Cristhian</b>, construído com a equipe do Vale do Silício:</p><ul>
+   <li><b>VETOR</b> — sprites e splash art</li><li><b>CIRCUITO</b> — código e sistemas</li>
+   <li><b>ATLAS</b> — mapa e rio</li><li><b>ECO</b> — música, vozes e sons</li>
+   <li><b>FISCAL</b> — coerência, balanço e pente fino</li></ul>
+   <button class="mm-btn" data-mm-view="mm-home"><span>‹ Voltar</span></button></div></section>
+ </div>
+ <div id="mm-foot">SETAS / W S · ENTER CONFIRMA · ESC VOLTA</div>
+</div>
+
 <svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-label="Menu: escolha a região inicial">
 <defs>
 <filter id="blr" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -2134,4 +2203,36 @@ const mini=(x,y)=>{const[hx,hy,hw,hh]=hole;if(x<hx||x>hx+hw||y<hy||y>hy+hh)retur
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(build,150)});
 Promise.race([Promise.all([document.fonts.load('16px "Special Elite"'),document.fonts.load('40px "Reenie Beanie"')]),new Promise(r=>setTimeout(r,1500))]).then(()=>{frame()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(built)build()});/* remede com a fonte real: a quebra de linha do guia/Atalhos foi medida com a fonte certa */
-})();</script></body></html>
+})();</script>
+<script>
+/* Delta51: menu interativo splash v12 — parallax só transform, fora do jogo (sem custo de FPS na partida) */
+(()=>{const menu=document.getElementById('mainmenu');if(!menu)return;
+const bg=document.getElementById('mm-bg'),note=document.getElementById('mm-note'),mg=document.getElementById('mgmt');
+let started=false,parallax=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0,mx=0,my=0,armNew=0,loading=0;
+const views=[...menu.querySelectorAll('.mm-view')];
+const show=id=>{views.forEach(v=>v.classList.toggle('on',v.id===id));const b=menu.querySelector('#'+id+' .mm-btn:not(:disabled)');if(b)b.focus({preventScroll:true})};
+menu.querySelectorAll('[data-mm-view]').forEach(b=>b.addEventListener('click',()=>{if(window.GAME&&GAME.sfxTick)GAME.sfxTick();show(b.dataset.mmView)}));
+const enter=()=>{menu.classList.add('hide');document.getElementById('lvl').classList.remove('on');mg.classList.add('on');started=true;document.getElementById('mm-back-game').hidden=false;note.textContent='';if(window.__audioSync)window.__audioSync()};
+const newGame=()=>{if(window.__LOAD&&!window.__LOAD.criticalDone){note.textContent='Carregando o assentamento…';clearInterval(loading);loading=setInterval(()=>{if(!window.__LOAD||window.__LOAD.criticalDone){clearInterval(loading);newGame()}},300);return}
+ if(started&&Date.now()>armNew){armNew=Date.now()+4000;note.textContent='Nova partida apaga a atual — clique de novo para confirmar.';return}
+ armNew=0;if(started&&window.GAME&&GAME.resetGame)GAME.resetGame();enter()};
+document.getElementById('mm-new').addEventListener('click',newGame);
+document.getElementById('mm-back-game').addEventListener('click',enter);
+new MutationObserver(()=>{if(started&&!mg.classList.contains('on')){menu.classList.remove('hide');show('mm-home')}}).observe(mg,{attributes:true,attributeFilter:['class']});
+const syncOpt=()=>{const g=window.GAME,m=document.getElementById('mm-music'),s=document.getElementById('mm-sound'),p=document.getElementById('mm-parallax');
+ const set=(b,on,txt)=>{b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?txt[0]:txt[1]};
+ if(g){set(m,g.mus,['ligada','desligada']);set(s,g.soundOn,['ligados','desligados'])}set(p,parallax,['ligado','desligado'])};
+document.getElementById('mm-music').addEventListener('click',()=>{if(window.GAME)GAME.toggleMusic();syncOpt()});
+document.getElementById('mm-sound').addEventListener('click',()=>{if(window.GAME)GAME.toggleSound();syncOpt()});
+document.getElementById('mm-parallax').addEventListener('click',()=>{parallax=!parallax;if(!parallax)bg.style.transform='scale(1.045)';syncOpt()});
+menu.addEventListener('pointermove',e=>{if(!parallax||menu.classList.contains('hide'))return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+ if(!raf)raf=requestAnimationFrame(()=>{raf=0;bg.style.transform=`scale(1.045) translate(${(-mx*14).toFixed(1)}px,${(-my*9).toFixed(1)}px)`})});
+addEventListener('keydown',e=>{if(menu.classList.contains('hide'))return;const k=e.key;
+ if(k==='Escape'){const on=views.find(v=>v.classList.contains('on'));if(on&&on.id!=='mm-home')show('mm-home');else if(started)enter();return}
+ if(!['ArrowDown','ArrowUp','s','S','w','W'].includes(k))return;e.preventDefault();
+ const btns=[...menu.querySelectorAll('.mm-view.on .mm-btn:not(:disabled)')].filter(b=>!b.hidden);if(!btns.length)return;
+ let i=btns.indexOf(document.activeElement);i=(i+(k==='ArrowDown'||k==='s'||k==='S'?1:-1)+btns.length)%btns.length;btns[i].focus({preventScroll:true})});
+syncOpt();document.getElementById('mm-new').focus({preventScroll:true});
+window.__menu51={get started(){return started},enter,show};})();
+</script>
+</body></html>
